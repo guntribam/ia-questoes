@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bateria GTI — Resolução com autoavaliação por alternativa</title>
+
+  <!-- Fonte Inter (com fallback para a sans-serif do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       BATERIA GTI — folha de estilo
+       Paleta laranja/amarelo ancorada por um grafite escuro.
+       Tudo em um arquivo só, sem dependências de build.
+       ========================================================= */
+
+    :root {
+      /* Cores da marca (GabaritandoTI / GTI) */
+      --laranja:        #f57c1f;  /* laranja principal */
+      --laranja-escuro: #d9650c;  /* hover / detalhes */
+      --amarelo:        #ffc233;  /* destaques */
+      --grafite:        #1f2227;  /* quase-preto: âncora */
+      --grafite-2:      #2a2e35;  /* superfícies escuras */
+      --grafite-3:      #3a3f48;  /* bordas em superfícies escuras */
+
+      /* Semáforo da autoavaliação */
+      --verde:    #2e9e5b;
+      --verde-bg: #e6f5ec;
+      --ambar:    #e6a417;
+      --ambar-bg: #fbf1d8;
+      --vermelho: #d64545;
+      --vermelho-bg: #fae6e6;
+
+      /* Neutros */
+      --fundo:    #f4f5f7;
+      --card:     #ffffff;
+      --texto:    #22262d;
+      --texto-2:  #5b6270;
+      --borda:    #e2e5ea;
+      --borda-2:  #cdd2da;
+
+      --raio:     14px;
+      --raio-sm:  9px;
+      --sombra:   0 1px 2px rgba(31,34,39,.06), 0 6px 20px rgba(31,34,39,.06);
+
+      --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--fonte);
+      color: var(--texto);
+      background: var(--fundo);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Cabeçalho ---------- */
+    header.app-header {
+      background: var(--grafite);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    }
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -.02em;
+    }
+    .brand .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--amarelo), var(--laranja));
+      display: grid;
+      place-items: center;
+      color: var(--grafite);
+      font-weight: 800;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .brand small {
+      display: block;
+      font-weight: 500;
+      font-size: .68rem;
+      color: var(--amarelo);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .header-actions { display: flex; gap: 8px; }
+
+    /* ---------- Layout geral ---------- */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 22px 16px 80px;
+    }
+
+    .tela { display: none; }
+    .tela.ativa { display: block; animation: surge .25s ease; }
+    @keyframes surge { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    h1, h2, h3 { letter-spacing: -.02em; }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .92rem;
+      border: 1px solid transparent;
+      border-radius: var(--raio-sm);
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s, transform .05s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primario {
+      background: var(--laranja);
+      color: #fff;
+    }
+    .btn-primario:hover { background: var(--laranja-escuro); }
+    .btn-secundario {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.28);
+    }
+    .btn-secundario:hover { background: rgba(255,255,255,.1); }
+    .btn-claro {
+      background: #fff;
+      color: var(--texto);
+      border-color: var(--borda-2);
+    }
+    .btn-claro:hover { background: #f7f8fa; }
+    .btn-perigo {
+      background: transparent;
+      color: var(--vermelho);
+      border-color: var(--vermelho);
+    }
+    .btn-perigo:hover { background: var(--vermelho-bg); }
+    .btn-grande { padding: 13px 22px; font-size: 1rem; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ---------- Tela de entrada ---------- */
+    .intro h1 {
+      font-size: 1.6rem;
+      margin: 4px 0 6px;
+    }
+    .intro p.sub {
+      color: var(--texto-2);
+      margin: 0 0 18px;
+      font-size: .98rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 18px;
+    }
+    textarea#entrada-json {
+      width: 100%;
+      min-height: 240px;
+      resize: vertical;
+      border: 1px solid var(--borda-2);
+      border-radius: var(--raio-sm);
+      padding: 13px;
+      font-family: 'SFMono-Regular', ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: .86rem;
+      line-height: 1.45;
+      color: var(--texto);
+      background: #fcfcfd;
+    }
+    textarea#entrada-json:focus {
+      outline: none;
+      border-color: var(--laranja);
+      box-shadow: 0 0 0 3px rgba(245,124,31,.15);
+    }
+    .entrada-acoes {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Caixa de erro de validação */
+    .erro-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--vermelho-bg);
+      border: 1px solid #f0bcbc;
+      color: #9a2b2b;
+      border-radius: var(--raio-sm);
+      padding: 12px 14px;
+      font-size: .9rem;
+    }
+    .erro-box.visivel { display: block; }
+    .erro-box strong { display: block; margin-bottom: 2px; }
+
+    /* Bloco explicativo (modelo Certo/Errado) */
+    .explica {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff8ee, #fff);
+      border: 1px solid #f6e2c4;
+      border-radius: var(--raio);
+      padding: 16px 18px;
+    }
+    .explica h3 { margin: 0 0 8px; font-size: 1rem; color: var(--laranja-escuro); }
+    .explica p { margin: 0; color: var(--texto-2); font-size: .9rem; }
+
+    /* ---------- Barra de status da resolução ---------- */
+    .barra-bateria {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .barra-bateria .titulo-bateria {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .progresso {
+      flex: 1;
+      min-width: 180px;
+      max-width: 320px;
+    }
+    .progresso .rotulo {
+      font-size: .78rem;
+      color: var(--texto-2);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progresso .trilho {
+      height: 8px;
+      background: var(--borda);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progresso .preenchido {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amarelo), var(--laranja));
+      border-radius: 99px;
+      transition: width .3s;
+    }
+
+    /* ---------- Card de questão ---------- */
+    .questao {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .questao-topo {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .q-numero {
+      background: var(--grafite);
+      color: #fff;
+      font-weight: 700;
+      font-size: .82rem;
+      border-radius: 7px;
+      padding: 3px 9px;
+      flex-shrink: 0;
+    }
+    .q-tema {
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 600;
+      color: var(--laranja-escuro);
+      background: #fff3e3;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .q-enunciado {
+      font-size: .98rem;
+      font-weight: 500;
+      margin: 8px 0 14px;
+    }
+
+    /* ---------- Alternativa ---------- */
+    .alt {
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      transition: border-color .15s, background .15s;
+    }
+    .alt:last-child { margin-bottom: 0; }
+    .alt-cabeca {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .alt-letra {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: var(--fundo);
+      border: 1px solid var(--borda-2);
+      font-weight: 700;
+      font-size: .85rem;
+      display: grid;
+      place-items: center;
+      color: var(--texto-2);
+    }
+    .alt-texto {
+      font-size: .93rem;
+      flex: 1;
+      padding-top: 2px;
+    }
+    .alt-controles {
+      display: flex;
+      gap: 14px;
+      margin-top: 11px;
+      margin-left: 36px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Julgamento Certo/Errado */
+    .julgamento { display: flex; gap: 6px; }
+    .jbtn {
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      border: 1.5px solid var(--borda-2);
+      background: #fff;
+      color: var(--texto-2);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .12s;
+    }
+    .jbtn svg { width: 14px; height: 14px; }
+    .jbtn.certo.ativo {
+      background: var(--verde);
+      border-color: var(--verde);
+      color: #fff;
+    }
+    .jbtn.errado.ativo {
+      background: var(--vermelho);
+      border-color: var(--vermelho);
+      color: #fff;
+    }
+    .jbtn:hover:not(.ativo) { border-color: var(--texto-2); }
+
+    /* Controle de conhecimento (segmented) */
+    .conhecimento {
+      display: inline-flex;
+      border: 1.5px solid var(--borda-2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .cbtn {
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      border: none;
+      background: #fff;
+      color: var(--texto-2);
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: all .12s;
+      border-right: 1.5px solid var(--borda-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cbtn:last-child { border-right: none; }
+    .cbtn .ponto {
+      width: 9px; height: 9px; border-radius: 99px; flex-shrink: 0;
+    }
+    .cbtn[data-nivel="sabia"] .ponto { background: var(--verde); }
+    .cbtn[data-nivel="sabia_em_parte"] .ponto { background: var(--ambar); }
+    .cbtn[data-nivel="nao_sabia"] .ponto { background: var(--vermelho); }
+    .cbtn[data-nivel="sabia"].ativo { background: var(--verde-bg); color: #1d6b3e; }
+    .cbtn[data-nivel="sabia_em_parte"].ativo { background: var(--ambar-bg); color: #8a6410; }
+    .cbtn[data-nivel="nao_sabia"].ativo { background: var(--vermelho-bg); color: #9a2b2b; }
+    .cbtn.ativo .ponto { box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
+    .cbtn:hover:not(.ativo) { background: #f7f8fa; }
+
+    .rotulo-mini {
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--borda-2);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    /* Aviso de múltiplos "Certo" */
+    .aviso-multiplo {
+      display: none;
+      margin-top: 12px;
+      font-size: .83rem;
+      color: #8a6410;
+      background: var(--ambar-bg);
+      border: 1px solid #f0dcae;
+      border-radius: 8px;
+      padding: 8px 11px;
+      align-items: center;
+      gap: 7px;
+    }
+    .aviso-multiplo.visivel { display: flex; }
+
+    /* ---------- Estado pós-correção nas alternativas ---------- */
+    .alt.correta-gab {
+      border-color: var(--verde);
+      background: var(--verde-bg);
+    }
+    .alt.correta-gab .alt-letra {
+      background: var(--verde);
+      color: #fff;
+      border-color: var(--verde);
+    }
+    .selo {
+      display: none;
+      margin-top: 10px;
+      margin-left: 36px;
+      font-size: .8rem;
+      font-weight: 600;
+      align-items: center;
+      gap: 6px;
+    }
+    .selo.visivel { display: inline-flex; }
+    .selo.ok { color: var(--verde); }
+    .selo.nok { color: var(--vermelho); }
+    .selo .gab-tag {
+      background: var(--verde);
+      color: #fff;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: .72rem;
+    }
+
+    /* ---------- Resumo de desempenho ---------- */
+    .resumo {
+      background: var(--grafite);
+      color: #fff;
+      border-radius: var(--raio);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .resumo h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .resumo-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    .metrica {
+      background: var(--grafite-2);
+      border: 1px solid var(--grafite-3);
+      border-radius: var(--raio-sm);
+      padding: 13px;
+    }
+    .metrica .valor { font-size: 1.7rem; font-weight: 800; line-height: 1; }
+    .metrica .nome {
+      font-size: .76rem;
+      color: #b8bdc7;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .metrica.acertos .valor { color: var(--amarelo); }
+    .metrica.erros .valor { color: #ff8a8a; }
+
+    /* Quadrantes pedagógicos */
+    .quadrantes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .quadrante {
+      border-radius: var(--raio-sm);
+      padding: 13px;
+    }
+    .quadrante .valor { font-size: 1.5rem; font-weight: 800; }
+    .quadrante .nome { font-size: .82rem; font-weight: 600; margin-top: 3px; }
+    .quadrante .desc { font-size: .73rem; opacity: .85; margin-top: 2px; }
+    .quadrante.sortudo { background: rgba(230,164,23,.18); border: 1px solid rgba(230,164,23,.4); }
+    .quadrante.sortudo .valor { color: var(--amarelo); }
+    .quadrante.perigoso { background: rgba(214,69,69,.16); border: 1px solid rgba(214,69,69,.4); }
+    .quadrante.perigoso .valor { color: #ff8a8a; }
+
+    /* ---------- Bloco do relatório JSON ---------- */
+    .relatorio-card { margin-bottom: 18px; }
+    .relatorio-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .relatorio-topo h3 { margin: 0; font-size: 1.05rem; }
+    pre#relatorio-json {
+      background: var(--grafite);
+      color: #e8eaed;
+      border-radius: var(--raio-sm);
+      padding: 15px;
+      overflow-x: auto;
+      font-family: 'SFMono-Regular', ui-monospace, Consolas, monospace;
+      font-size: .8rem;
+      line-height: 1.5;
+      max-height: 340px;
+      margin: 0;
+    }
+
+    /* Barra fixa de ações na resolução */
+    .acoes-rodape {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(244,245,247,0), var(--fundo) 32%);
+      padding: 14px 0 4px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--grafite);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: .88rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 100;
+    }
+    .toast.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Responsivo (celular) ---------- */
+    @media (max-width: 560px) {
+      .brand { font-size: 1.05rem; }
+      .alt-controles { margin-left: 0; flex-direction: column; align-items: stretch; gap: 9px; }
+      .julgamento { width: 100%; }
+      .jbtn { flex: 1; justify-content: center; }
+      .conhecimento { width: 100%; }
+      .cbtn { flex: 1; justify-content: center; padding: 8px 4px; }
+      .cbtn span.txt { display: none; }      /* no celular, só o pontinho colorido */
+      .cbtn .ponto { width: 12px; height: 12px; }
+      .selo, .alt-controles { margin-left: 0; }
+      .quadrantes { grid-template-columns: 1fr; }
+      .header-actions .btn span { display: none; }
+      .resumo-grade { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="logo">DE</span>
+        <span>
+          Bateria GTI
+          <small>DevEstavel</small>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-nova" class="btn btn-secundario" title="Limpar tudo e começar uma nova bateria">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Nova bateria</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== TELA 1: ENTRADA ===================== -->
+    <section id="tela-entrada" class="tela ativa intro">
+      <h1>Cole a bateria e estude alternativa por alternativa</h1>
+      <p class="sub">
+        Cada alternativa é uma questão de <strong>Certo / Errado</strong>. Julgue todas e diga,
+        com sinceridade, o quanto você sabia. No fim, gere um relatório para a I.A orientar seus estudos.
+      </p>
+
+      <div class="card">
+        <textarea id="entrada-json" placeholder="Cole aqui o JSON da bateria..." spellcheck="false"></textarea>
+
+        <div class="entrada-acoes">
+          <button id="btn-carregar" class="btn btn-primario btn-grande">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            Carregar bateria
+          </button>
+          <button id="btn-exemplo" class="btn btn-claro btn-grande">Ver exemplo</button>
+        </div>
+
+        <div id="erro-entrada" class="erro-box"></div>
+      </div>
+
+      <div class="explica">
+        <h3>Por que julgar alternativa por alternativa?</h3>
+        <p>
+          A meta não é só acertar a questão — é ter clareza sobre cada afirmação, sem chute cego.
+          Marcar o que você <em>sabia</em>, <em>sabia em parte</em> ou <em>não sabia</em> revela onde
+          estão suas lacunas reais (inclusive quando você acerta por sorte).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== TELA 2: RESOLUÇÃO ===================== -->
+    <section id="tela-resolucao" class="tela">
+      <div class="barra-bateria">
+        <div class="titulo-bateria" id="titulo-bateria">Bateria</div>
+        <div class="progresso">
+          <div class="rotulo">
+            <span>Questões com julgamento completo</span>
+            <span id="progresso-texto">0 de 0</span>
+          </div>
+          <div class="trilho"><div class="preenchido" id="progresso-barra"></div></div>
+        </div>
+      </div>
+
+      <div id="lista-questoes"><!-- questões renderizadas via JS --></div>
+
+      <div class="acoes-rodape">
+        <button id="btn-limpar-resp" class="btn btn-claro">Limpar respostas</button>
+        <button id="btn-resolver" class="btn btn-primario btn-grande">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Resolver bateria
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== TELA 3: RESULTADO ===================== -->
+    <section id="tela-resultado" class="tela">
+      <div class="resumo">
+        <h2 id="resultado-titulo">Resultado da bateria</h2>
+        <div class="resumo-grade">
+          <div class="metrica"><div class="valor" id="m-total">0</div><div class="nome">Questões</div></div>
+          <div class="metrica acertos"><div class="valor" id="m-acertos">0</div><div class="nome">Acertos</div></div>
+          <div class="metrica erros"><div class="valor" id="m-erros">0</div><div class="nome">Erros</div></div>
+        </div>
+        <div class="quadrantes">
+          <div class="quadrante sortudo">
+            <div class="valor" id="m-sortudo">0</div>
+            <div class="nome">Acertou sem saber</div>
+            <div class="desc">Chute sortudo — revise mesmo tendo acertado.</div>
+          </div>
+          <div class="quadrante perigoso">
+            <div class="valor" id="m-perigoso">0</div>
+            <div class="nome">Errou achando que sabia</div>
+            <div class="desc">Lacuna perigosa — prioridade máxima de estudo.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card relatorio-card">
+        <div class="relatorio-topo">
+          <h3>Relatório para a I.A</h3>
+          <button id="btn-copiar" class="btn btn-primario">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar relatório
+          </button>
+        </div>
+        <pre id="relatorio-json"></pre>
+      </div>
+
+      <div class="acoes-rodape">
+        <button id="btn-revisar" class="btn btn-claro">Voltar e revisar marcações</button>
+        <button id="btn-nova-2" class="btn btn-primario">Nova bateria</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  /* =========================================================
+     BATERIA GTI — lógica (JavaScript vanilla)
+     Estrutura do estado em memória:
+       estado = {
+         bateria: "nome",
+         questoes: [ {id, tema, enunciado, alternativas:[{letra,texto}], gabarito} ],
+         respostas: {
+            "<idQuestao>": {
+               "<letra>": { julgamento: "certo"|"errado"|null,
+                            conhecimento: "sabia"|"sabia_em_parte"|"nao_sabia"|null }
+            }
+         },
+         resolvido: false
+       }
+     Persistência: tudo isso é serializado em localStorage.
+     ========================================================= */
+
+  'use strict';
+
+  // Chave única no localStorage
+  const CHAVE_STORAGE = 'bateria-gti-v1';
+
+  // Estado global da aplicação
+  let estado = {
+    bateria: '',
+    questoes: [],
+    respostas: {},
+    resolvido: false
+  };
+
+  // ---------- Atalhos de seleção ----------
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  // =========================================================
+  // PERSISTÊNCIA (localStorage)
+  // =========================================================
+  function salvar() {
+    try {
+      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado));
+    } catch (e) {
+      // localStorage pode estar indisponível (modo privado, cota etc.) — não trava o app
+      console.warn('Não foi possível salvar no localStorage:', e);
+    }
+  }
+
+  function carregarDoStorage() {
+    try {
+      const bruto = localStorage.getItem(CHAVE_STORAGE);
+      if (!bruto) return false;
+      const dados = JSON.parse(bruto);
+      if (!dados || !Array.isArray(dados.questoes) || dados.questoes.length === 0) return false;
+      estado = dados;
+      // Garante a estrutura de respostas mesmo se faltar algo
+      garantirRespostas();
+      return true;
+    } catch (e) {
+      console.warn('Estado salvo corrompido, ignorando:', e);
+      return false;
+    }
+  }
+
+  function limparTudo() {
+    localStorage.removeItem(CHAVE_STORAGE);
+    estado = { bateria: '', questoes: [], respostas: {}, resolvido: false };
+  }
+
+  // Cria entradas vazias de resposta para cada questão/alternativa que ainda não tenha
+  function garantirRespostas() {
+    if (!estado.respostas) estado.respostas = {};
+    estado.questoes.forEach((q) => {
+      const chaveQ = String(q.id);
+      if (!estado.respostas[chaveQ]) estado.respostas[chaveQ] = {};
+      q.alternativas.forEach((alt) => {
+        if (!estado.respostas[chaveQ][alt.letra]) {
+          estado.respostas[chaveQ][alt.letra] = { julgamento: null, conhecimento: null };
+        }
+      });
+    });
+  }
+
+  // =========================================================
+  // VALIDAÇÃO DO JSON DE ENTRADA
+  // Retorna { ok: true, dados } ou { ok: false, mensagem }
+  // =========================================================
+  function validarBateria(texto) {
+    let dados;
+    try {
+      dados = JSON.parse(texto);
+    } catch (e) {
+      return { ok: false, mensagem: 'O texto não é um JSON válido. Verifique vírgulas, aspas e chaves. (' + e.message + ')' };
+    }
+
+    if (typeof dados !== 'object' || dados === null) {
+      return { ok: false, mensagem: 'O JSON precisa ser um objeto com os campos "bateria" e "questoes".' };
+    }
+    if (!Array.isArray(dados.questoes)) {
+      return { ok: false, mensagem: 'O campo "questoes" está ausente ou não é uma lista (array).' };
+    }
+    if (dados.questoes.length === 0) {
+      return { ok: false, mensagem: 'A lista "questoes" está vazia. Inclua ao menos uma questão.' };
+    }
+
+    // Valida cada questão. Mensagens citam a posição (1-based) para facilitar a correção.
+    for (let i = 0; i < dados.questoes.length; i++) {
+      const q = dados.questoes[i];
+      const pos = i + 1;
+
+      if (typeof q !== 'object' || q === null) {
+        return { ok: false, mensagem: 'A questão ' + pos + ' não é um objeto válido.' };
+      }
+      if (q.id === undefined || q.id === null || q.id === '') {
+        return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': faltou o campo "id".' };
+      }
+      if (!q.tema || typeof q.tema !== 'string') {
+        return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': faltou o campo "tema".' };
+      }
+      if (!q.enunciado || typeof q.enunciado !== 'string') {
+        return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': faltou o campo "enunciado".' };
+      }
+      if (!Array.isArray(q.alternativas) || q.alternativas.length === 0) {
+        return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': "alternativas" ausente ou vazia.' };
+      }
+
+      const letrasVistas = new Set();
+      for (let j = 0; j < q.alternativas.length; j++) {
+        const alt = q.alternativas[j];
+        if (typeof alt !== 'object' || alt === null || !alt.letra || typeof alt.letra !== 'string') {
+          return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': a alternativa ' + (j + 1) + ' está sem o campo "letra".' };
+        }
+        if (typeof alt.texto !== 'string' || alt.texto.trim() === '') {
+          return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': a alternativa "' + alt.letra + '" está sem "texto".' };
+        }
+        if (letrasVistas.has(alt.letra)) {
+          return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': a letra "' + alt.letra + '" está repetida.' };
+        }
+        letrasVistas.add(alt.letra);
+      }
+
+      if (!q.gabarito || typeof q.gabarito !== 'string') {
+        return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': faltou o campo "gabarito".' };
+      }
+      if (!letrasVistas.has(q.gabarito)) {
+        return { ok: false, mensagem: 'JSON inválido na questão ' + pos + ': o gabarito "' + q.gabarito + '" não corresponde a nenhuma alternativa.' };
+      }
+    }
+
+    return { ok: true, dados };
+  }
+
+  // =========================================================
+  // CARREGAR BATERIA (a partir do textarea)
+  // =========================================================
+  function carregarBateria() {
+    const texto = $('#entrada-json').value.trim();
+    const erroBox = $('#erro-entrada');
+
+    if (!texto) {
+      mostrarErroEntrada('Cole o JSON da bateria no campo acima antes de carregar.');
+      return;
+    }
+
+    const resultado = validarBateria(texto);
+    if (!resultado.ok) {
+      mostrarErroEntrada(resultado.mensagem);
+      return;
+    }
+
+    erroBox.classList.remove('visivel');
+
+    // Monta o estado a partir do JSON validado
+    estado = {
+      bateria: resultado.dados.bateria || 'Bateria sem título',
+      questoes: resultado.dados.questoes,
+      respostas: {},
+      resolvido: false
+    };
+    garantirRespostas();
+    salvar();
+
+    renderizarResolucao();
+    irParaTela('tela-resolucao');
+  }
+
+  function mostrarErroEntrada(msg) {
+    const erroBox = $('#erro-entrada');
+    erroBox.innerHTML = '<strong>Não foi possível carregar a bateria</strong>' + escapar(msg);
+    erroBox.classList.add('visivel');
+  }
+
+  // =========================================================
+  // RENDERIZAÇÃO DA TELA DE RESOLUÇÃO
+  // =========================================================
+  function renderizarResolucao() {
+    $('#titulo-bateria').textContent = estado.bateria;
+
+    const lista = $('#lista-questoes');
+    lista.innerHTML = '';
+
+    estado.questoes.forEach((q, idx) => {
+      lista.appendChild(criarCardQuestao(q, idx));
+    });
+
+    atualizarProgresso();
+    aplicarRespostasNaUI();
+
+    // Se a bateria já estava resolvida (recarregou após resolver), mostra a correção
+    if (estado.resolvido) {
+      revelarCorrecao();
+    }
+  }
+
+  // Ícones SVG reutilizáveis
+  const SVG_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  const SVG_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+  function criarCardQuestao(q, idx) {
+    const card = document.createElement('div');
+    card.className = 'questao';
+    card.dataset.qid = q.id;
+
+    // Cabeçalho da questão
+    const topo = document.createElement('div');
+    topo.className = 'questao-topo';
+    topo.innerHTML =
+      '<span class="q-numero">Q' + (idx + 1) + '</span>' +
+      '<span class="q-tema">' + escapar(q.tema) + '</span>';
+    card.appendChild(topo);
+
+    const enun = document.createElement('p');
+    enun.className = 'q-enunciado';
+    enun.textContent = q.enunciado;
+    card.appendChild(enun);
+
+    // Alternativas
+    q.alternativas.forEach((alt) => {
+      card.appendChild(criarAlternativa(q, alt));
+    });
+
+    // Aviso de múltiplos "Certo"
+    const aviso = document.createElement('div');
+    aviso.className = 'aviso-multiplo';
+    aviso.dataset.avisoQid = q.id;
+    aviso.innerHTML =
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+      '<span>Você marcou mais de uma alternativa como <strong>Certo</strong> nesta questão.</span>';
+    card.appendChild(aviso);
+
+    return card;
+  }
+
+  function criarAlternativa(q, alt) {
+    const wrap = document.createElement('div');
+    wrap.className = 'alt';
+    wrap.dataset.qid = q.id;
+    wrap.dataset.letra = alt.letra;
+
+    // Cabeça: letra + texto
+    const cabeca = document.createElement('div');
+    cabeca.className = 'alt-cabeca';
+    cabeca.innerHTML =
+      '<span class="alt-letra">' + escapar(alt.letra) + '</span>' +
+      '<span class="alt-texto"></span>';
+    cabeca.querySelector('.alt-texto').textContent = alt.texto;
+    wrap.appendChild(cabeca);
+
+    // Controles: julgamento + conhecimento
+    const controles = document.createElement('div');
+    controles.className = 'alt-controles';
+
+    // -- Julgamento Certo / Errado --
+    const julg = document.createElement('div');
+    julg.className = 'julgamento';
+    julg.innerHTML =
+      '<button type="button" class="jbtn certo" data-julg="certo">' + SVG_CHECK + 'Certo</button>' +
+      '<button type="button" class="jbtn errado" data-julg="errado">' + SVG_X + 'Errado</button>';
+    controles.appendChild(julg);
+
+    // -- Conhecimento (segmented control) --
+    const conh = document.createElement('div');
+    conh.className = 'conhecimento';
+    conh.setAttribute('role', 'group');
+    conh.setAttribute('aria-label', 'O quanto você sabia');
+    conh.innerHTML =
+      '<button type="button" class="cbtn" data-nivel="sabia" title="Sabia"><span class="ponto"></span><span class="txt">Sabia</span></button>' +
+      '<button type="button" class="cbtn" data-nivel="sabia_em_parte" title="Sabia em parte"><span class="ponto"></span><span class="txt">Em parte</span></button>' +
+      '<button type="button" class="cbtn" data-nivel="nao_sabia" title="Não sabia"><span class="ponto"></span><span class="txt">Não sabia</span></button>';
+    controles.appendChild(conh);
+
+    wrap.appendChild(controles);
+
+    // Selo de correção (preenchido ao resolver)
+    const selo = document.createElement('div');
+    selo.className = 'selo';
+    wrap.appendChild(selo);
+
+    // ----- Eventos -----
+    julg.querySelectorAll('.jbtn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (estado.resolvido) return; // após resolver, marcações ficam travadas
+        const valor = btn.dataset.julg;
+        const atual = estado.respostas[q.id][alt.letra].julgamento;
+        // Clicar de novo no mesmo botão desmarca
+        estado.respostas[q.id][alt.letra].julgamento = (atual === valor) ? null : valor;
+        salvar();
+        aplicarJulgamentoNaUI(q.id, alt.letra);
+        verificarMultiplosCertos(q.id);
+        atualizarProgresso();
+      });
+    });
+
+    conh.querySelectorAll('.cbtn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (estado.resolvido) return;
+        const valor = btn.dataset.nivel;
+        const atual = estado.respostas[q.id][alt.letra].conhecimento;
+        estado.respostas[q.id][alt.letra].conhecimento = (atual === valor) ? null : valor;
+        salvar();
+        aplicarConhecimentoNaUI(q.id, alt.letra);
+      });
+    });
+
+    return wrap;
+  }
+
+  // =========================================================
+  // SINCRONIZAR ESTADO -> UI
+  // =========================================================
+  function aplicarRespostasNaUI() {
+    estado.questoes.forEach((q) => {
+      q.alternativas.forEach((alt) => {
+        aplicarJulgamentoNaUI(q.id, alt.letra);
+        aplicarConhecimentoNaUI(q.id, alt.letra);
+      });
+      verificarMultiplosCertos(q.id);
+    });
+  }
+
+  function elementoAlt(qid, letra) {
+    return document.querySelector('.alt[data-qid="' + cssEsc(qid) + '"][data-letra="' + cssEsc(letra) + '"]');
+  }
+
+  function aplicarJulgamentoNaUI(qid, letra) {
+    const el = elementoAlt(qid, letra);
+    if (!el) return;
+    const valor = estado.respostas[qid][letra].julgamento;
+    el.querySelectorAll('.jbtn').forEach((b) => {
+      b.classList.toggle('ativo', b.dataset.julg === valor);
+    });
+  }
+
+  function aplicarConhecimentoNaUI(qid, letra) {
+    const el = elementoAlt(qid, letra);
+    if (!el) return;
+    const valor = estado.respostas[qid][letra].conhecimento;
+    el.querySelectorAll('.cbtn').forEach((b) => {
+      b.classList.toggle('ativo', b.dataset.nivel === valor);
+    });
+  }
+
+  // Mostra/esconde aviso de múltiplos "Certo" numa questão
+  function verificarMultiplosCertos(qid) {
+    const marcadasCerto = contarCertos(qid);
+    const aviso = document.querySelector('.aviso-multiplo[data-aviso-qid="' + cssEsc(qid) + '"]');
+    if (aviso) aviso.classList.toggle('visivel', marcadasCerto > 1);
+  }
+
+  function contarCertos(qid) {
+    const resp = estado.respostas[qid] || {};
+    return Object.values(resp).filter((r) => r.julgamento === 'certo').length;
+  }
+
+  // =========================================================
+  // PROGRESSO
+  // Uma questão é "completa" quando TODAS as alternativas têm julgamento.
+  // =========================================================
+  function atualizarProgresso() {
+    const total = estado.questoes.length;
+    let completas = 0;
+
+    estado.questoes.forEach((q) => {
+      const todasJulgadas = q.alternativas.every(
+        (alt) => estado.respostas[q.id][alt.letra].julgamento !== null
+      );
+      if (todasJulgadas) completas++;
+    });
+
+    $('#progresso-texto').textContent = completas + ' de ' + total;
+    const pct = total === 0 ? 0 : Math.round((completas / total) * 100);
+    $('#progresso-barra').style.width = pct + '%';
+  }
+
+  // =========================================================
+  // RESOLVER A BATERIA
+  // =========================================================
+  function resolverBateria() {
+    estado.resolvido = true;
+    salvar();
+    const relatorio = gerarRelatorio();
+    preencherResumo(relatorio);
+    $('#relatorio-json').textContent = JSON.stringify(relatorio, null, 2);
+    $('#resultado-titulo').textContent = estado.bateria;
+    irParaTela('tela-resultado');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Constrói o objeto de relatório (JSON de saída) conforme o contrato
+  function gerarRelatorio() {
+    let acertos = 0;
+    let acertouSemSaber = 0;
+    let errouAchandoQueSabia = 0;
+
+    const questoesRel = estado.questoes.map((q) => {
+      const resp = estado.respostas[q.id];
+
+      // Letras marcadas como "Certo" pelo aluno (na ordem das alternativas)
+      const marcadasCerto = q.alternativas
+        .map((a) => a.letra)
+        .filter((letra) => resp[letra].julgamento === 'certo');
+
+      const marcadaPeloAluno = marcadasCerto.length > 0 ? marcadasCerto[0] : null;
+      const acertouQuestao = marcadaPeloAluno === q.gabarito && marcadasCerto.length === 1;
+      // Observação: se marcou "Certo" em mais de uma, mesmo incluindo o gabarito,
+      // não conta como acerto limpo — o campo julgamentos_multiplos sinaliza isso.
+
+      if (acertouQuestao) acertos++;
+
+      // Conhecimento na alternativa do gabarito = "o quanto sabia o ponto central da questão"
+      const conhecimentoGab = resp[q.gabarito] ? resp[q.gabarito].conhecimento : null;
+      const sabiaAlgo = conhecimentoGab === 'sabia' || conhecimentoGab === 'sabia_em_parte';
+
+      // Quadrantes pedagógicos (baseados no conhecimento da alternativa correta)
+      if (acertouQuestao && conhecimentoGab === 'nao_sabia') acertouSemSaber++;
+      if (!acertouQuestao && conhecimentoGab === 'sabia') errouAchandoQueSabia++;
+
+      const alternativasRel = q.alternativas.map((alt) => {
+        const r = resp[alt.letra];
+        const verdade = (alt.letra === q.gabarito) ? 'certo' : 'errado';
+        const julgamentoAluno = r.julgamento; // "certo" | "errado" | null
+        const julgamentoCorreto = (julgamentoAluno === null) ? null : (julgamentoAluno === verdade);
+
+        return {
+          letra: alt.letra,
+          verdade: verdade,
+          julgamento_aluno: julgamentoAluno,
+          julgamento_correto: julgamentoCorreto,
+          conhecimento: r.conhecimento
+        };
+      });
+
+      const questaoRel = {
+        id: q.id,
+        tema: q.tema,
+        gabarito: q.gabarito,
+        marcada_pelo_aluno: marcadaPeloAluno,
+        acertou_questao: acertouQuestao,
+        alternativas: alternativasRel
+      };
+
+      // Sinaliza quando o aluno marcou "Certo" em mais de uma alternativa
+      if (marcadasCerto.length > 1) {
+        questaoRel.julgamentos_multiplos = true;
+      }
+
+      return questaoRel;
+    });
+
+    const total = estado.questoes.length;
+
+    return {
+      bateria: estado.bateria,
+      resumo: {
+        total_questoes: total,
+        acertos: acertos,
+        erros: total - acertos,
+        acertou_sem_saber: acertouSemSaber,
+        errou_achando_que_sabia: errouAchandoQueSabia
+      },
+      questoes: questoesRel
+    };
+  }
+
+  // Preenche os números do resumo na tela de resultado
+  function preencherResumo(rel) {
+    $('#m-total').textContent = rel.resumo.total_questoes;
+    $('#m-acertos').textContent = rel.resumo.acertos;
+    $('#m-erros').textContent = rel.resumo.erros;
+    $('#m-sortudo').textContent = rel.resumo.acertou_sem_saber;
+    $('#m-perigoso').textContent = rel.resumo.errou_achando_que_sabia;
+  }
+
+  // =========================================================
+  // REVELAR CORREÇÃO NA TELA DE RESOLUÇÃO
+  // (destaca o gabarito e mostra se o julgamento de cada alt. bateu)
+  // =========================================================
+  function revelarCorrecao() {
+    estado.questoes.forEach((q) => {
+      q.alternativas.forEach((alt) => {
+        const el = elementoAlt(q.id, alt.letra);
+        if (!el) return;
+
+        const ehGabarito = alt.letra === q.gabarito;
+        if (ehGabarito) el.classList.add('correta-gab');
+
+        const r = estado.respostas[q.id][alt.letra];
+        const verdade = ehGabarito ? 'certo' : 'errado';
+        const selo = el.querySelector('.selo');
+
+        if (r.julgamento === null) {
+          selo.className = 'selo visivel';
+          selo.style.color = 'var(--texto-2)';
+          selo.innerHTML = 'Sem julgamento. A verdade é: <strong>' +
+            (ehGabarito ? 'Certo (gabarito)' : 'Errado') + '</strong>';
+        } else if (r.julgamento === verdade) {
+          selo.className = 'selo visivel ok';
+          selo.innerHTML = SVG_CHECK_INLINE + 'Você acertou este Certo/Errado' +
+            (ehGabarito ? ' <span class="gab-tag">gabarito</span>' : '');
+        } else {
+          selo.className = 'selo visivel nok';
+          selo.innerHTML = SVG_X_INLINE + 'Errou aqui — a afirmação é <strong>' +
+            (verdade === 'certo' ? 'Certa' : 'Errada') + '</strong>' +
+            (ehGabarito ? ' <span class="gab-tag">gabarito</span>' : '');
+        }
+      });
+    });
+
+    // Trava os controles visualmente (eventos já checam estado.resolvido)
+    $$('.jbtn, .cbtn').forEach((b) => { b.style.cursor = 'default'; });
+  }
+
+  const SVG_CHECK_INLINE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px"><path d="M20 6L9 17l-5-5"/></svg>';
+  const SVG_X_INLINE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+  // =========================================================
+  // COPIAR RELATÓRIO
+  // =========================================================
+  async function copiarRelatorio() {
+    const texto = $('#relatorio-json').textContent;
+    try {
+      await navigator.clipboard.writeText(texto);
+      toast('Relatório copiado para a área de transferência!');
+    } catch (e) {
+      // Fallback para navegadores/contextos sem Clipboard API
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('Relatório copiado!');
+      } catch (e2) {
+        toast('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+      }
+      document.body.removeChild(ta);
+    }
+  }
+
+  // =========================================================
+  // NAVEGAÇÃO ENTRE TELAS
+  // =========================================================
+  function irParaTela(id) {
+    $$('.tela').forEach((t) => t.classList.remove('ativa'));
+    $('#' + id).classList.add('ativa');
+  }
+
+  // =========================================================
+  // AÇÕES: nova bateria / limpar respostas / revisar
+  // =========================================================
+  function novaBateria() {
+    if (estado.questoes.length > 0) {
+      const ok = confirm('Isso vai apagar a bateria atual e todas as suas marcações. Continuar?');
+      if (!ok) return;
+    }
+    limparTudo();
+    $('#entrada-json').value = '';
+    $('#erro-entrada').classList.remove('visivel');
+    irParaTela('tela-entrada');
+  }
+
+  function limparRespostas() {
+    const ok = confirm('Limpar todas as marcações de Certo/Errado e conhecimento desta bateria?');
+    if (!ok) return;
+    estado.respostas = {};
+    estado.resolvido = false;
+    garantirRespostas();
+    salvar();
+    renderizarResolucao();
+  }
+
+  function voltarRevisar() {
+    // Reabre a resolução mantendo a correção visível, mas permitindo gerar de novo
+    irParaTela('tela-resolucao');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================
+  // UTILITÁRIOS
+  // =========================================================
+  // Escapa HTML para evitar injeção via conteúdo do JSON
+  function escapar(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str);
+    return div.innerHTML;
+  }
+  // Escapa valor para uso em seletor CSS de atributo
+  function cssEsc(valor) {
+    return String(valor).replace(/["\\]/g, '\\$&');
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('visivel');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('visivel'), 2600);
+  }
+
+  // =========================================================
+  // JSON DE EXEMPLO (botão "Ver exemplo")
+  // =========================================================
+  const EXEMPLO = {
+    bateria: 'Direito Constitucional — Bateria 01',
+    questoes: [
+      {
+        id: 1,
+        tema: 'Controle de constitucionalidade',
+        enunciado: 'Acerca do controle difuso de constitucionalidade, julgue as alternativas.',
+        alternativas: [
+          { letra: 'A', texto: 'O controle difuso só pode ser exercido pelo Supremo Tribunal Federal.' },
+          { letra: 'B', texto: 'No controle difuso, a declaração de inconstitucionalidade é o pedido principal da ação.' },
+          { letra: 'C', texto: 'Qualquer juiz ou tribunal pode reconhecer a inconstitucionalidade de uma lei no caso concreto.' },
+          { letra: 'D', texto: 'A decisão em controle difuso possui, por si só, efeito erga omnes e vinculante.' },
+          { letra: 'E', texto: 'O controle difuso é exercido exclusivamente em ações diretas perante o STF.' }
+        ],
+        gabarito: 'C'
+      },
+      {
+        id: 2,
+        tema: 'Direitos e garantias fundamentais',
+        enunciado: 'Sobre os direitos fundamentais na Constituição de 1988, julgue as alternativas.',
+        alternativas: [
+          { letra: 'A', texto: 'Os direitos fundamentais são absolutos e não admitem qualquer relativização.' },
+          { letra: 'B', texto: 'Os direitos e garantias individuais constituem cláusulas pétreas.' },
+          { letra: 'C', texto: 'Tratados de direitos humanos nunca podem ter status constitucional.' },
+          { letra: 'D', texto: 'O rol de direitos fundamentais do art. 5º é taxativo e fechado.' },
+          { letra: 'E', texto: 'Os direitos sociais não integram os direitos fundamentais.' }
+        ],
+        gabarito: 'B'
+      },
+      {
+        id: 3,
+        tema: 'Organização dos poderes',
+        enunciado: 'A respeito do Poder Legislativo federal, julgue as alternativas.',
+        alternativas: [
+          { letra: 'A', texto: 'O Congresso Nacional é composto exclusivamente pela Câmara dos Deputados.' },
+          { letra: 'B', texto: 'Os Senadores são eleitos pelo sistema proporcional.' },
+          { letra: 'C', texto: 'Cada Estado e o Distrito Federal elegem três Senadores.' },
+          { letra: 'D', texto: 'O número de Deputados Federais é o mesmo para todos os Estados.' },
+          { letra: 'E', texto: 'O mandato dos Deputados Federais é de oito anos.' }
+        ],
+        gabarito: 'C'
+      },
+      {
+        id: 4,
+        tema: 'Administração pública',
+        enunciado: 'Sobre os princípios da administração pública (art. 37), julgue as alternativas.',
+        alternativas: [
+          { letra: 'A', texto: 'A eficiência foi incluída expressamente pela Emenda Constitucional 19/1998.' },
+          { letra: 'B', texto: 'A moralidade administrativa não está prevista na Constituição.' },
+          { letra: 'C', texto: 'A publicidade pode ser livremente afastada por conveniência do gestor.' },
+          { letra: 'D', texto: 'A legalidade permite ao agente público agir conforme sua vontade pessoal.' },
+          { letra: 'E', texto: 'A impessoalidade autoriza a promoção pessoal de autoridades em obras públicas.' }
+        ],
+        gabarito: 'A'
+      },
+      {
+        id: 5,
+        tema: 'Ordem social',
+        enunciado: 'Acerca da seguridade social na Constituição, julgue as alternativas.',
+        alternativas: [
+          { letra: 'A', texto: 'A seguridade social compreende apenas a previdência social.' },
+          { letra: 'B', texto: 'A saúde é direito de todos e dever do Estado.' },
+          { letra: 'C', texto: 'A assistência social depende de contribuição prévia do beneficiário.' },
+          { letra: 'D', texto: 'A previdência social é prestada independentemente de filiação.' },
+          { letra: 'E', texto: 'O orçamento da seguridade social é integralmente vinculado à União.' }
+        ],
+        gabarito: 'B'
+      }
+    ]
+  };
+
+  // =========================================================
+  // INICIALIZAÇÃO (liga os eventos e restaura o progresso salvo)
+  // =========================================================
+  function init() {
+    // Botões da tela de entrada
+    $('#btn-carregar').addEventListener('click', carregarBateria);
+    $('#btn-exemplo').addEventListener('click', () => {
+      $('#entrada-json').value = JSON.stringify(EXEMPLO, null, 2);
+      $('#erro-entrada').classList.remove('visivel');
+    });
+
+    // Botões da resolução
+    $('#btn-resolver').addEventListener('click', () => {
+      if (estado.resolvido) { resolverBateria(); return; }
+      // Aviso suave se houver questões sem julgamento completo
+      const total = estado.questoes.length;
+      let completas = 0;
+      estado.questoes.forEach((q) => {
+        if (q.alternativas.every((a) => estado.respostas[q.id][a.letra].julgamento !== null)) completas++;
+      });
+      if (completas < total) {
+        const ok = confirm('Ainda há questões sem julgamento completo (' + completas + ' de ' + total +
+          ').\nDeseja resolver mesmo assim? As alternativas em branco vão para o relatório como null.');
+        if (!ok) return;
+      }
+      resolverBateria();
+    });
+    $('#btn-limpar-resp').addEventListener('click', limparRespostas);
+
+    // Botões do resultado
+    $('#btn-copiar').addEventListener('click', copiarRelatorio);
+    $('#btn-revisar').addEventListener('click', voltarRevisar);
+    $('#btn-nova-2').addEventListener('click', novaBateria);
+
+    // Botão "Nova bateria" do cabeçalho
+    $('#btn-nova').addEventListener('click', novaBateria);
+
+    // Restaura progresso salvo
+    if (carregarDoStorage()) {
+      renderizarResolucao();
+      if (estado.resolvido) {
+        // Reconstrói a tela de resultado também
+        const relatorio = gerarRelatorio();
+        preencherResumo(relatorio);
+        $('#relatorio-json').textContent = JSON.stringify(relatorio, null, 2);
+        $('#resultado-titulo').textContent = estado.bateria;
+      }
+      irParaTela('tela-resolucao');
+    } else {
+      irParaTela('tela-entrada');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
