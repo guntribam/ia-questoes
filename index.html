@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bateria GTI — Resolução com autoavaliação por alternativa</title>
+  <title>Bateria DevEstavel — Resolução com autoavaliação por alternativa</title>
 
   <!-- Fonte Inter (com fallback para a sans-serif do sistema) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,19 +15,21 @@
 
   <style>
     /* =========================================================
-       BATERIA GTI — folha de estilo
-       Paleta laranja/amarelo ancorada por um grafite escuro.
+       BATERIA DEVESTAVEL — folha de estilo
+       Identidade visual DevEstavel: azul-marinho (âncora) + laranja (ação).
        Tudo em um arquivo só, sem dependências de build.
        ========================================================= */
 
     :root {
-      /* Cores da marca (GabaritandoTI / GTI) */
-      --laranja:        #f57c1f;  /* laranja principal */
+      /* Cores da marca (DevEstavel) — azul-marinho + laranja */
+      --laranja:        #f57c1f;  /* laranja: ação / destaque quente */
       --laranja-escuro: #d9650c;  /* hover / detalhes */
-      --amarelo:        #ffc233;  /* destaques */
-      --grafite:        #1f2227;  /* quase-preto: âncora */
-      --grafite-2:      #2a2e35;  /* superfícies escuras */
-      --grafite-3:      #3a3f48;  /* bordas em superfícies escuras */
+      --azul:           #2f6fd0;  /* azul de realce */
+      --azul-claro:     #9db4d8;  /* texto/realce claro sobre o marinho */
+      /* Os nomes --grafite* foram mantidos por compatibilidade, mas agora são tons de AZUL-MARINHO */
+      --grafite:        #16243f;  /* azul-marinho: âncora (cabeçalho, blocos escuros) */
+      --grafite-2:      #1e3050;  /* superfícies marinho */
+      --grafite-3:      #33486e;  /* bordas no marinho */
 
       /* Semáforo da autoavaliação */
       --verde:    #2e9e5b;
@@ -94,10 +96,10 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: linear-gradient(135deg, var(--amarelo), var(--laranja));
+      background: linear-gradient(135deg, var(--laranja), var(--laranja-escuro));
       display: grid;
       place-items: center;
-      color: var(--grafite);
+      color: #fff;
       font-weight: 800;
       font-size: .95rem;
       flex-shrink: 0;
@@ -106,7 +108,7 @@
       display: block;
       font-weight: 500;
       font-size: .68rem;
-      color: var(--amarelo);
+      color: var(--azul-claro);
       letter-spacing: .04em;
       text-transform: uppercase;
     }
@@ -273,7 +275,7 @@
     .progresso .preenchido {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--amarelo), var(--laranja));
+      background: linear-gradient(90deg, var(--laranja), var(--laranja-escuro));
       border-radius: 99px;
       transition: width .3s;
     }
@@ -507,7 +509,7 @@
       text-transform: uppercase;
       letter-spacing: .03em;
     }
-    .metrica.acertos .valor { color: var(--amarelo); }
+    .metrica.acertos .valor { color: var(--laranja); }
     .metrica.erros .valor { color: #ff8a8a; }
 
     /* Quadrantes pedagógicos */
@@ -525,7 +527,7 @@
     .quadrante .nome { font-size: .82rem; font-weight: 600; margin-top: 3px; }
     .quadrante .desc { font-size: .73rem; opacity: .85; margin-top: 2px; }
     .quadrante.sortudo { background: rgba(230,164,23,.18); border: 1px solid rgba(230,164,23,.4); }
-    .quadrante.sortudo .valor { color: var(--amarelo); }
+    .quadrante.sortudo .valor { color: var(--ambar); }
     .quadrante.perigoso { background: rgba(214,69,69,.16); border: 1px solid rgba(214,69,69,.4); }
     .quadrante.perigoso .valor { color: #ff8a8a; }
 
@@ -584,7 +586,44 @@
     }
     .toast.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* ---------- Tela de prompts ---------- */
+    .prompts-intro { color: var(--texto-2); font-size: .95rem; margin: 6px 0 18px; }
+    .prompts-intro strong { color: var(--texto); }
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .prompts-lista { display: flex; flex-direction: column; gap: 6px; }
+    .prompts-grupo {
+      font-size: .68rem; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--texto-2); font-weight: 700; margin: 12px 4px 2px;
+    }
+    .prompt-item { justify-content: flex-start; text-align: left; }
+    .prompt-item.ativo { background: var(--azul); color: #fff; border-color: var(--azul); }
+    .prompt-painel {
+      background: var(--card); border: 1px solid var(--borda);
+      border-radius: var(--raio); box-shadow: var(--sombra); padding: 16px;
+      position: sticky; top: 80px;
+    }
+    .prompt-painel-topo {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .prompt-painel-topo h3 { margin: 0; font-size: 1.02rem; }
+    pre#prompt-view {
+      background: var(--grafite); color: #e8eaed; border-radius: var(--raio-sm);
+      padding: 14px; overflow: auto; max-height: 56vh; margin: 0;
+      font-family: 'SFMono-Regular', ui-monospace, Consolas, monospace;
+      font-size: .78rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+    }
+
     /* ---------- Responsivo (celular) ---------- */
+    @media (max-width: 720px) {
+      .prompts-grid { grid-template-columns: 1fr; }
+      .prompt-painel { position: static; }
+    }
     @media (max-width: 560px) {
       .brand { font-size: 1.05rem; }
       .alt-controles { margin-left: 0; flex-direction: column; align-items: stretch; gap: 9px; }
@@ -608,11 +647,15 @@
       <div class="brand">
         <span class="logo">DE</span>
         <span>
-          Bateria GTI
-          <small>DevEstavel</small>
+          Bateria DevEstavel
+          <small>alternativa por alternativa</small>
         </span>
       </div>
       <div class="header-actions">
+        <button id="btn-prompts" class="btn btn-secundario" title="Ver os prompts para gerar baterias com I.A">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15l-1.9-4.1L5.5 9l4.6-1.4L12 3z"/><path d="M5 16l.9 2.1L8 19l-2.1.9L5 22l-.9-2.1L2 19l2.1-.9L5 16z"/></svg>
+          <span>Prompts</span>
+        </button>
         <button id="btn-nova" class="btn btn-secundario" title="Limpar tudo e começar uma nova bateria">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           <span>Nova bateria</span>
@@ -717,13 +760,44 @@
         <button id="btn-nova-2" class="btn btn-primario">Nova bateria</button>
       </div>
     </section>
+
+    <!-- ===================== TELA 4: PROMPTS ===================== -->
+    <section id="tela-prompts" class="tela">
+      <h1 style="font-size:1.5rem;margin:4px 0 6px;">Prompts para gerar as baterias</h1>
+      <p class="prompts-intro">
+        Use uma I.A (Claude, ChatGPT ou Gemini) para gerar as questões.
+        <strong>Passo 1:</strong> cole o <strong>Prompt mestre</strong> nas instruções do seu
+        Projeto / GPT / Gem (uma única vez).
+        <strong>Passo 2:</strong> escolha a matéria abaixo, copie o prompt e cole numa
+        conversa nova. A I.A devolve o JSON da bateria — é só carregar aqui no site.
+      </p>
+
+      <div class="prompts-grid">
+        <div class="prompts-lista" id="prompts-lista"><!-- botões via JS --></div>
+
+        <div class="prompt-painel">
+          <div class="prompt-painel-topo">
+            <h3 id="prompt-titulo">Prompt mestre</h3>
+            <button id="btn-copiar-prompt" class="btn btn-primario">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar prompt
+            </button>
+          </div>
+          <pre id="prompt-view">Selecione um prompt na lista ao lado.</pre>
+        </div>
+      </div>
+
+      <div class="acoes-rodape">
+        <button id="btn-voltar-prompts" class="btn btn-claro">Voltar</button>
+      </div>
+    </section>
   </main>
 
   <div id="toast" class="toast"></div>
 
   <script>
   /* =========================================================
-     BATERIA GTI — lógica (JavaScript vanilla)
+     BATERIA DEVESTAVEL — lógica (JavaScript vanilla)
      Estrutura do estado em memória:
        estado = {
          bateria: "nome",
@@ -1256,13 +1330,12 @@
   const SVG_X_INLINE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px"><path d="M18 6L6 18M6 6l12 12"/></svg>';
 
   // =========================================================
-  // COPIAR RELATÓRIO
+  // COPIAR PARA A ÁREA DE TRANSFERÊNCIA (genérico, com fallback)
   // =========================================================
-  async function copiarRelatorio() {
-    const texto = $('#relatorio-json').textContent;
+  async function copiarTexto(texto, msgOk) {
     try {
       await navigator.clipboard.writeText(texto);
-      toast('Relatório copiado para a área de transferência!');
+      toast(msgOk || 'Copiado!');
     } catch (e) {
       // Fallback para navegadores/contextos sem Clipboard API
       const ta = document.createElement('textarea');
@@ -1273,12 +1346,16 @@
       ta.select();
       try {
         document.execCommand('copy');
-        toast('Relatório copiado!');
+        toast(msgOk || 'Copiado!');
       } catch (e2) {
         toast('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
       }
       document.body.removeChild(ta);
     }
+  }
+
+  function copiarRelatorio() {
+    copiarTexto($('#relatorio-json').textContent, 'Relatório copiado para a área de transferência!');
   }
 
   // =========================================================
@@ -1287,6 +1364,90 @@
   function irParaTela(id) {
     $$('.tela').forEach((t) => t.classList.remove('ativa'));
     $('#' + id).classList.add('ativa');
+  }
+
+  // =========================================================
+  // TELA DE PROMPTS (carrega os .md da pasta prompts/ para copiar)
+  // =========================================================
+  // Catálogo dos prompts disponíveis (rótulo + caminho relativo ao index.html).
+  const PROMPTS = [
+    { grupo: 'Base (cole uma vez no projeto)', label: 'Prompt mestre', path: 'prompts/master_prompt.md' },
+    { grupo: 'Desenvolvimento', label: 'Java',       path: 'prompts/desenvolvimento/java.md' },
+    { grupo: 'Desenvolvimento', label: 'Python',     path: 'prompts/desenvolvimento/python.md' },
+    { grupo: 'Desenvolvimento', label: 'TypeScript', path: 'prompts/desenvolvimento/typescript.md' },
+    { grupo: 'Desenvolvimento', label: 'Ansible',    path: 'prompts/desenvolvimento/ansible.md' },
+    { grupo: 'Estrutura de dados e algoritmos', label: 'Busca (sequencial e binária)', path: 'prompts/estrutura-de-dados-e-algoritmos/busca.md' },
+    { grupo: 'Estrutura de dados e algoritmos', label: 'Ordenação (bolha, seleção, inserção)', path: 'prompts/estrutura-de-dados-e-algoritmos/ordenacao.md' },
+    { grupo: 'Estrutura de dados e algoritmos', label: 'Pilha, fila, lista e árvore', path: 'prompts/estrutura-de-dados-e-algoritmos/estruturas.md' },
+    { grupo: 'Big Data', label: 'Big Data', path: 'prompts/big-data/big-data.md' },
+    { grupo: 'Aprendizagem de máquina', label: 'Aprendizagem de máquina', path: 'prompts/aprendizagem-de-maquina/aprendizagem-de-maquina.md' },
+    { grupo: 'Desenvolvimento Mobile', label: 'Desenvolvimento Mobile (Kotlin/Swift)', path: 'prompts/desenvolvimento-mobile/desenvolvimento-mobile.md' }
+  ];
+
+  let telaAnterior = 'tela-entrada';   // para onde o "Voltar" retorna
+  let promptAtualTexto = '';            // texto do prompt atualmente exibido
+
+  function abrirPrompts() {
+    const ativa = document.querySelector('.tela.ativa');
+    if (ativa && ativa.id !== 'tela-prompts') telaAnterior = ativa.id;
+    irParaTela('tela-prompts');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!$('#prompts-lista').dataset.montado) montarListaPrompts();
+  }
+
+  function fecharPrompts() {
+    irParaTela(telaAnterior);
+  }
+
+  // Monta a lista lateral de prompts (agrupada) e seleciona o mestre por padrão
+  function montarListaPrompts() {
+    const lista = $('#prompts-lista');
+    lista.innerHTML = '';
+    let grupoAtual = '';
+    PROMPTS.forEach((p) => {
+      if (p.grupo !== grupoAtual) {
+        grupoAtual = p.grupo;
+        const h = document.createElement('div');
+        h.className = 'prompts-grupo';
+        h.textContent = p.grupo;
+        lista.appendChild(h);
+      }
+      const b = document.createElement('button');
+      b.className = 'btn btn-claro prompt-item';
+      b.textContent = p.label;
+      b.addEventListener('click', () => selecionarPrompt(p, b));
+      lista.appendChild(b);
+    });
+    lista.dataset.montado = '1';
+    const primeiro = lista.querySelector('.prompt-item');
+    if (primeiro) selecionarPrompt(PROMPTS[0], primeiro);
+  }
+
+  // Busca o conteúdo do prompt e exibe; trata o caso de falha (ex.: abrir via file://)
+  async function selecionarPrompt(p, btn) {
+    $$('.prompt-item').forEach((b) => b.classList.remove('ativo'));
+    if (btn) btn.classList.add('ativo');
+    $('#prompt-titulo').textContent = p.label;
+    const view = $('#prompt-view');
+    view.textContent = 'Carregando…';
+    promptAtualTexto = '';
+    try {
+      const resp = await fetch(p.path, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const txt = await resp.text();
+      promptAtualTexto = txt;
+      view.textContent = txt;
+    } catch (e) {
+      view.textContent =
+        'Não foi possível carregar o prompt automaticamente.\n\n' +
+        'Isso costuma acontecer ao abrir o site localmente (file://), pois o navegador bloqueia a leitura de arquivos.\n' +
+        'Use a versão publicada do site, ou abra o arquivo diretamente em:\n\n' + p.path;
+    }
+  }
+
+  function copiarPromptAtual() {
+    if (!promptAtualTexto) { toast('Selecione um prompt primeiro.'); return; }
+    copiarTexto(promptAtualTexto, 'Prompt copiado para a área de transferência!');
   }
 
   // =========================================================
@@ -1452,6 +1613,11 @@
 
     // Botão "Nova bateria" do cabeçalho
     $('#btn-nova').addEventListener('click', novaBateria);
+
+    // Tela de prompts
+    $('#btn-prompts').addEventListener('click', abrirPrompts);
+    $('#btn-voltar-prompts').addEventListener('click', fecharPrompts);
+    $('#btn-copiar-prompt').addEventListener('click', copiarPromptAtual);
 
     // Restaura progresso salvo
     if (carregarDoStorage()) {

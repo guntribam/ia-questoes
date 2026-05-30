@@ -1,27 +1,43 @@
 # Prompts por matéria — Banco do Brasil (T.I)
 
-Esta pasta guarda os **prompts de geração de questões** para cada matéria do edital de
-Tecnologia da Informação. Cada prompt instrui a I.A a produzir uma bateria no formato
-JSON que o site **Bateria GTI** (`../index.html`) consegue carregar.
+Esta pasta guarda os **prompts de geração de questões** por matéria do edital de
+Tecnologia da Informação, organizados em subpastas. Cada prompt instrui a I.A a produzir
+uma bateria no formato JSON que o site **Bateria DevEstavel** (`../index.html`) carrega.
 
-## Como organizar
-
-Crie um arquivo `.md` por matéria, por exemplo:
+## Estrutura
 
 ```
 prompts/
-├── README.md                  (este arquivo)
-├── _modelo-prompt.md          (template reutilizável — comece por aqui)
-├── banco-de-dados.md
-├── redes-de-computadores.md
-├── seguranca-da-informacao.md
-├── engenharia-de-software.md
-└── ...
+├── README.md                         (este arquivo)
+├── master_prompt.md                  (BASE compartilhada — colar no nível de projeto/Gem/GPT)
+│
+├── aprendizagem-de-maquina/          (1. Aprendizagem de máquina — ML)
+├── banco-de-dados/                   (2. Banco de Dados — BD)
+├── big-data/                         (3. Big Data)
+├── desenvolvimento-mobile/           (4. Desenvolvimento Mobile)
+├── estrutura-de-dados-e-algoritmos/  (5. Estrutura de dados e algoritmos)
+└── desenvolvimento/                  (6. Ferramentas e Linguagens de Programação)
+    ├── java.md
+    ├── python.md
+    ├── typescript.md
+    └── ansible.md
 ```
 
-## Contrato do JSON que os prompts devem pedir
+Cada subpasta tem um `README.md` com o **recorte do edital** daquela matéria. Conforme
+os prompts forem criados, eles entram na subpasta correspondente.
 
-Todo prompt deve exigir da I.A **exatamente** este formato de saída (é o que o site lê):
+## Como usar (dois níveis de prompt)
+
+1. **Base (uma vez):** cole o `master_prompt.md` nas **instruções do projeto**
+   (Projeto no Claude, **Gem** no Gemini, **GPT/Projeto** no ChatGPT, `CLAUDE.md` no Claude Code).
+   Ele fixa os dois modos (gerar bateria / dar feedback), os schemas e a filosofia C/E.
+2. **Matéria (por conversa):** numa conversa nova do projeto, cole por cima o **prompt da
+   matéria** (ex.: `desenvolvimento/java.md`). Ele traz o escopo, o estilo da banca, os
+   níveis de dificuldade e as questões-base de calibração.
+
+## Contrato do JSON (resumo)
+
+O prompt da matéria deve sempre pedir à I.A a saída **apenas** neste formato:
 
 ```json
 {
@@ -29,7 +45,7 @@ Todo prompt deve exigir da I.A **exatamente** este formato de saída (é o que o
   "questoes": [
     {
       "id": 1,
-      "tema": "Subtema específico",
+      "tema": "Subtema específico — N{nível}",
       "enunciado": "Texto da questão.",
       "alternativas": [
         { "letra": "A", "texto": "..." },
@@ -44,16 +60,10 @@ Todo prompt deve exigir da I.A **exatamente** este formato de saída (é o que o
 }
 ```
 
-Regras que o prompt deve reforçar para a I.A:
-- 5 alternativas (A–E) por questão, sempre com `letra` e `texto`.
-- `gabarito` deve ser uma letra existente entre as alternativas.
-- Responder **apenas com o JSON**, sem texto antes/depois e sem cercas de código.
-- `tema` específico (subtópico) para o relatório de desempenho ficar útil.
-
 ## Ciclo de estudo
 
 1. Use o prompt da matéria → a I.A devolve o JSON da bateria.
-2. Cole o JSON no site **Bateria GTI** e resolva alternativa por alternativa.
-3. Clique em **Resolver bateria** → copie o **relatório JSON**.
-4. Cole o relatório de volta na I.A → ela orienta os estudos com base nos quadrantes
-   (acertou sem saber / errou achando que sabia).
+2. Cole o JSON no site **Bateria DevEstavel** e resolva alternativa por alternativa.
+3. **Resolver bateria** → copie o **relatório JSON**.
+4. Cole o relatório de volta na I.A → ela orienta os estudos (quadrantes: acertou sem
+   saber / errou achando que sabia).
